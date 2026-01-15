@@ -1,0 +1,11 @@
+# HandItOver Python package requirements
+mediapipe>=0.10.0
+opencv-python
+Pillow
+pytesseract
+pyperclip
+pyautogui
+numpy
+
+# Note: Tesseract OCR is a system dependency and must be installed separately.
+# See README.md for installation instructions.
