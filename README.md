@@ -67,19 +67,6 @@ This utility uses MediaPipe (Tasks API) for hand detection and Tesseract for OCR
 - Use `pytesseract.image_to_data()` to inspect per-line confidence and discard low-confidence results.
 - Consider alternative OCR engines if needed: `easyocr` or `paddleocr` for handwriting/complex layouts.
 
-## Packaging to a single executable (optional)
-- Use PyInstaller; include the model and any data files:
-
-  ```powershell
-  pip install pyinstaller
-  pyinstaller --onefile --add-data "hand_landmarker.task;." --noconsole handitover.py
-  ```
-
-- Notes when packaging:
-  - Tesseract is a system dependency; do not attempt to bundle `tesseract.exe`. Provide instructions to users to install Tesseract and set PATH.
-  - When PyInstaller bundles files, locate the model using `sys._MEIPASS` when `getattr(sys,'frozen',False)` is True.
-  - When PyInstaller bundles files, locate the model using `sys._MEIPASS` when `getattr(sys,'frozen',False)` is True.
-
 ## Configurable options
 - `THRESHOLD` and `HOLD_TIME` (in `handitover.py`) control gesture sensitivity and how long a gesture must hold before triggering capture/paste. Tune these values for your camera distance and lighting.
 - `screenshot` bounding box (in `handitover.py`) can be changed to restrict the OCR area.
@@ -92,11 +79,3 @@ This utility uses MediaPipe (Tasks API) for hand detection and Tesseract for OCR
 - `ImportError` for `mediapipe`: ensure you're in the correct venv and installed `mediapipe` for your Python version. mediapipe 0.10.x is distributed for modern Python versions; older `mp.solutions` examples require different package versions.
 - `TesseractNotFoundError`: set `pytesseract.pytesseract.tesseract_cmd` to the Tesseract executable path or add it to PATH.
 - Camera not opening: confirm no other app uses the camera and that `cv2.VideoCapture(0)` returns open.
-
-## Next improvements (suggestions)
-- Run OCR in a background thread to avoid UI blocking.
-- Auto-calibrate the gesture threshold on startup.
-- Add a small GUI for settings (threshold, language, bounding box).
-
-## License
-Use as you like; add a license file if you plan to publish.
